@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Частые вопросы и гарантии — Pro-Ataev VPN</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">PRO-ATAEV <span>VPN</span></a>
+            <nav id="mainNav">
+                <a href="index.html" onclick="closeMobileMenu()">Обзор</a>
+                <a href="index.html#routing" onclick="closeMobileMenu()">Умный маршрут</a>
+                <a href="index.html#pricing" onclick="closeMobileMenu()">Тарифы</a>
+                <a href="setup.html" onclick="closeMobileMenu()">Подключение</a>
+                <a href="faq.html" class="active-link" onclick="closeMobileMenu()">FAQ</a>
+            </nav>
+            <div class="nav-right">
+                <button class="btn-nav-trial" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Тест 3 дня</button>
+                <button class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="status-pill">
+                <span class="pulse-dot"></span>
+                <span>База знаний • Прозрачные условия использования</span>
+            </div>
+            <h1>Частые вопросы (FAQ)</h1>
+            <p>Подробные ответы о работе протокола VLESS Reality, «Умном маршруте», лимитах устройств и защите конфиденциальности.</p>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 10px;">
+        <div class="container" style="max-width: 840px;">
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Как работает «Умный маршрут» и нужно ли выключать VPN для банков?</span>
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Выключать VPN не требуется. Настройки маршрутизации автоматически разделяют трафик: российские банки, Госуслуги, маркетплейсы и локальные сервисы работают напрямую с вашего домашнего IP, а зарубежные ресурсы идут через защищенный европейский туннель.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Сколько устройств можно подключить к одной подписке?</span>
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>На тарифе «1 Месяц» доступно одновременное подключение до 3 устройств, на тарифах от 3 месяцев — до 5 устройств (например, ваш смартфон, ноутбук, планшет и устройства членов семьи).</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Что произойдет после окончания 3 бесплатных тестовых дней?</span>
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Никаких скрытых списаний не произойдет, так как мы не запрашиваем данные банковской карты для активации теста. По истечении 3 дней доступ приостановится, и вы сможете оформить подходящий тариф.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Как воспользоваться функцией «Заморозка подписки»?</span>
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>При оформлении подписки на 6 месяцев или 1 год вы можете написать в поддержку и поставить доступ на паузу на срок до 30 дней в году (например, на время отпуска или командировки). Оплаченные дни не сгорают.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Ведется ли запись истории посещений (логирование)?</span>
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Нет. Мы придерживаемся строгой политики No-Logs: серверы не собирают и не хранят историю ваших запросов, DNS-обращения, IP-адреса и передаваемый трафик.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trial-banner" style="margin-top: 50px;">
+                <div class="trial-info">
+                    <span class="trial-badge" style="background: #60a5fa;">ПОДАРОЧНЫЙ ДОСТУП</span>
+                    <h3>Оформите подписку Pro-Ataev VPN в подарок</h3>
+                    <p>Передайте доступ близким или коллегам — мы сгенерируем персональный ключ с моментальной активацией.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal('Подарочная подписка (3 Месяца)', '750 ₽')">Оформить в подарок</button>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">PRO-ATAEV <span>VPN</span></div>
+                <p class="footer-desc">Приватный доступ к интернету нового поколения для iPhone, Android, Windows и macOS.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Обзор</a>
+                <a href="setup.html">Инструкция</a>
+                <a href="faq.html">Частые вопросы</a>
+            </div>
+            <div class="footer-contact">
+                <p>Поддержка в Telegram: <strong>@pro_ataev_support</strong></p>
+                <p style="margin-top: 6px;">© 2026 Pro-Ataev VPN. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title" id="modalTitle">Оформление подписки</h3>
+            <p id="selectedPlanText" class="modal-plan"></p>
+
+            <div class="pay-methods" id="payMethodsBox">
+                <button type="button" class="pay-method-btn active" onclick="selectPayMethod(this, 'СБП')">СБП</button>
+                <button type="button" class="pay-method-btn" onclick="selectPayMethod(this, 'Карта РФ')">Карта РФ</button>
+                <button type="button" class="pay-method-btn" onclick="selectPayMethod(this, 'USDT')">USDT</button>
+            </div>
+
+            <input type="text" id="contactInput" placeholder="Ваш Telegram (@username) для отправки ключа">
+            <button class="btn-primary full-width" id="submitBtn" onclick="submitOrder()">Перейти в Telegram для оплаты</button>
+        </div>
+    </div>
+
+    <script src="js/modal.js"></script>
+    <script src="js/pages.js"></script>
+</body>
+</html>

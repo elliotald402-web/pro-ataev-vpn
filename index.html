@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro-Ataev VPN — Приватный доступ к сети нового поколения</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">PRO-ATAEV <span>VPN</span></a>
+            <nav id="mainNav">
+                <a href="index.html" class="active-link" onclick="closeMobileMenu()">Обзор</a>
+                <a href="#routing" onclick="closeMobileMenu()">Умный маршрут</a>
+                <a href="#pricing" onclick="closeMobileMenu()">Тарифы</a>
+                <a href="setup.html" onclick="closeMobileMenu()">Подключение</a>
+                <a href="faq.html" onclick="closeMobileMenu()">FAQ</a>
+            </nav>
+            <div class="nav-right">
+                <button class="btn-nav-trial" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Тест 3 дня</button>
+                <button class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="status-pill">
+                    <span class="pulse-dot"></span>
+                    <span>Протокол VLESS Reality • Устойчив к блокировкам</span>
+                </div>
+                <h1>Свободный интернет на максимальной скорости</h1>
+                <p>Приватная инфраструктура с автоматическим разделением трафика. Зарубежные сервисы работают на скорости до 1 Гбит/с, а российские банки и Госуслуги открываются напрямую без отключения VPN.</p>
+                <div class="hero-actions">
+                    <a href="#pricing" class="btn-primary">Оформить подписку</a>
+                    <button class="btn-secondary" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Попробовать бесплатно</button>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric">
+                        <strong>10 Гбит/с</strong>
+                        <span>Канал серверов</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric">
+                        <strong>99.98%</strong>
+                        <span>Аптайм сети</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric">
+                        <strong>No-Logs</strong>
+                        <span>Нулевое хранение данных</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-widget-wrap">
+                <div class="vpn-widget" id="vpnWidget">
+                    <div class="widget-top">
+                        <span class="widget-brand">PRO-ATAEV SHIELD</span>
+                        <span class="widget-protocol">VLESS + REALITY</span>
+                    </div>
+
+                    <div class="power-zone">
+                        <button class="power-btn active" id="powerBtn" onclick="toggleVpnDemo()" title="Нажмите для проверки">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                                <line x1="12" y1="2" x2="12" y2="12"></line>
+                            </svg>
+                        </button>
+                        <div class="connection-status" id="connStatus">ЗАЩИЩЕНО</div>
+                        <div class="connection-ip" id="connIp">IP: 185.220.101.44 (Нидерланды)</div>
+                    </div>
+
+                    <div class="widget-location">
+                        <label>Активная локация</label>
+                        <select id="locationSelect" onchange="changeDemoLocation()">
+                            <option value="185.220.101.44 (Нидерланды)|24 мс|940 Мбит/с">Нидерланды • Амстердам</option>
+                            <option value="91.107.214.18 (Германия)|29 мс|910 Мбит/с">Германия • Франкфурт</option>
+                            <option value="95.216.142.89 (Финляндия)|19 мс|960 Мбит/с">Финляндия • Хельсинки</option>
+                            <option value="198.51.100.72 (США)|86 мс|780 Мбит/с">США • Нью-Йорк</option>
+                        </select>
+                    </div>
+
+                    <div class="widget-stats">
+                        <div class="w-stat">
+                            <span>Задержка</span>
+                            <strong id="demoPing">24 мс</strong>
+                        </div>
+                        <div class="w-stat">
+                            <span>Скорость</span>
+                            <strong id="demoSpeed">940 Мбит/с</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Технологическое превосходство</h2>
+                <p>Инфраструктура спроектирована для стабильной работы в условиях жестких сетевых ограничений.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Маскировка трафика</h3>
+                    <p>Протокол VLESS Reality имитирует стандартное HTTPS-соединение с крупными мировыми ресурсами и остается невидимым для систем фильтрации.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                    </div>
+                    <h3>Умная маршрутизация</h3>
+                    <p>Локальные сервисы РФ работают напрямую без лишних узлов, исключая блокировки банковских приложений и потери скорости.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <h3>Заморозка подписки</h3>
+                    <p>На тарифах от 6 месяцев доступна постановка подписки на паузу до 30 дней в году. Оплаченный период сохраняется полностью.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="routing" class="section">
+        <div class="container">
+            <div class="routing-panel">
+                <div class="section-head" style="margin-bottom: 40px;">
+                    <h2>Как работает «Умный маршрут»</h2>
+                    <p>Вам больше не нужно постоянно включать и отключать VPN в течение дня.</p>
+                </div>
+                <div class="routing-grid">
+                    <div class="route-col direct">
+                        <div class="route-header">
+                            <span class="route-tag">ПРЯМОЕ СОЕДИНЕНИЕ (РФ)</span>
+                            <span class="route-ping">Пинг ~5 мс</span>
+                        </div>
+                        <p class="route-desc">Идет напрямую через вашего провайдера без замедления и проверок безопасности:</p>
+                        <ul class="route-list">
+                            <li>Онлайн-банки и платежные системы</li>
+                            <li>Госуслуги и государственные порталы</li>
+                            <li>Маркетплейсы, такси и доставка</li>
+                            <li>Российские стриминги и кинотеатры</li>
+                        </ul>
+                    </div>
+
+                    <div class="route-col tunnel">
+                        <div class="route-header">
+                            <span class="route-tag">ЗАШИФРОВАННЫЙ ТУННЕЛЬ</span>
+                            <span class="route-ping">До 1 Гбит/с</span>
+                        </div>
+                        <p class="route-desc">Автоматически направляется через защищенные серверы в Европе и США:</p>
+                        <ul class="route-list">
+                            <li>Видео в 4K HDR без буферизации</li>
+                            <li>Социальные сети и мессенджеры</li>
+                            <li>Нейросети, облачные и рабочие сервисы</li>
+                            <li>Игровые платформы и зарубежные сайты</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Сравнение с массовыми VPN</h2>
+                <p>Почему приватная инфраструктура выигрывает у публичных приложений из сторов.</p>
+            </div>
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Параметр</th>
+                            <th>Публичные VPN</th>
+                            <th class="highlight-col">Pro-Ataev VPN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Устойчивость к блокировкам</td>
+                            <td class="muted-cell">Регулярно блокируются провайдерами</td>
+                            <td class="highlight-col"><strong>VLESS Reality</strong> — маскировка под обычный трафик</td>
+                        </tr>
+                        <tr>
+                            <td>Реальная скорость</td>
+                            <td class="muted-cell">Ограничена из-за перегрузки бесплатных серверов</td>
+                            <td class="highlight-col"><strong>До 1 Гбит/с</strong> на выделенных каналах</td>
+                        </tr>
+                        <tr>
+                            <td>Работа банков и сервисов РФ</td>
+                            <td class="muted-cell">Требуется постоянно отключать VPN вручную</td>
+                            <td class="highlight-col"><strong>Автоматический обход</strong> без отключения</td>
+                        </tr>
+                        <tr>
+                            <td>Реклама и трекеры</td>
+                            <td class="muted-cell">Встроенная реклама и сбор аналитики</td>
+                            <td class="highlight-col"><strong>Полное отсутствие</strong> рекламы и логов</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <section id="pricing" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Тарифные планы</h2>
+                <p>Единая подписка для iPhone, Android, Windows и macOS. Мгновенная выдача ключа.</p>
+            </div>
+            <div class="grid-4">
+                <div class="card price-card">
+                    <div>
+                        <h3>1 Месяц</h3>
+                        <div class="price">300 ₽ <span>/ мес</span></div>
+                        <ul class="features-list">
+                            <li>До 3 устройств одновременно</li>
+                            <li>Безлимитный трафик</li>
+                            <li>Умный маршрут РФ</li>
+                            <li>Поддержка 24/7</li>
+                        </ul>
+                    </div>
+                    <button class="btn-outline" onclick="openModal('1 Месяц', '300 ₽')">Выбрать тариф</button>
+                </div>
+
+                <div class="card price-card popular">
+                    <div class="popular-tag">ОПТИМАЛЬНЫЙ • 250 ₽/МЕС</div>
+                    <div>
+                        <h3>3 Месяца</h3>
+                        <div class="price">750 ₽ <span>/ 3 мес</span></div>
+                        <ul class="features-list">
+                            <li>До 5 устройств одновременно</li>
+                            <li>Безлимитный трафик</li>
+                            <li>Экономия 150 ₽</li>
+                            <li>Умный маршрут РФ</li>
+                        </ul>
+                    </div>
+                    <button class="btn-primary full-width" onclick="openModal('3 Месяца', '750 ₽')">Выбрать тариф</button>
+                </div>
+
+                <div class="card price-card">
+                    <div>
+                        <h3>6 Месяцев</h3>
+                        <div class="price">1 350 ₽ <span>/ 6 мес</span></div>
+                        <ul class="features-list">
+                            <li>До 5 устройств одновременно</li>
+                            <li>225 ₽ в месяц (скидка 25%)</li>
+                            <li>Заморозка подписки до 30 дней</li>
+                            <li>Приоритетная линия</li>
+                        </ul>
+                    </div>
+                    <button class="btn-outline" onclick="openModal('6 Месяцев', '1 350 ₽')">Выбрать тариф</button>
+                </div>
+
+                <div class="card price-card">
+                    <div>
+                        <h3>1 Год</h3>
+                        <div class="price">2 400 ₽ <span>/ год</span></div>
+                        <ul class="features-list">
+                            <li>До 5 устройств одновременно</li>
+                            <li>200 ₽ в месяц (скидка 33%)</li>
+                            <li>Заморозка подписки до 30 дней</li>
+                            <li>Приоритетная поддержка</li>
+                        </ul>
+                    </div>
+                    <button class="btn-outline" onclick="openModal('1 Год', '2 400 ₽')">Выбрать тариф</button>
+                </div>
+            </div>
+
+            <div class="trial-banner">
+                <div class="trial-info">
+                    <span class="trial-badge">ТЕСТОВЫЙ ДОСТУП</span>
+                    <h3>Протестируйте Pro-Ataev VPN 3 дня за 0 ₽</h3>
+                    <p>Полная скорость без ограничений и без привязки банковской карты.</p>
+                </div>
+                <button class="btn-trial" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Активировать тест</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">PRO-ATAEV <span>VPN</span></div>
+                <p class="footer-desc">Приватный доступ к интернету нового поколения для iPhone, Android, Windows и macOS.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Обзор</a>
+                <a href="setup.html">Инструкция</a>
+                <a href="faq.html">Частые вопросы</a>
+            </div>
+            <div class="footer-contact">
+                <p>Поддержка в Telegram: <strong>@pro_ataev_support</strong></p>
+                <p style="margin-top: 6px;">© 2026 Pro-Ataev VPN. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title" id="modalTitle">Оформление подписки</h3>
+            <p id="selectedPlanText" class="modal-plan"></p>
+
+            <div class="pay-methods" id="payMethodsBox">
+                <button type="button" class="pay-method-btn active" onclick="selectPayMethod(this, 'СБП')">СБП</button>
+                <button type="button" class="pay-method-btn" onclick="selectPayMethod(this, 'Карта РФ')">Карта РФ</button>
+                <button type="button" class="pay-method-btn" onclick="selectPayMethod(this, 'USDT')">USDT</button>
+            </div>
+
+            <input type="text" id="contactInput" placeholder="Ваш Telegram (@username) для отправки ключа">
+            <button class="btn-primary full-width" id="submitBtn" onclick="submitOrder()">Перейти в Telegram для оплаты</button>
+        </div>
+    </div>
+
+    <script src="js/modal.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

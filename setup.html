@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подключение Pro-Ataev VPN — Настройка за 1 минуту</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">PRO-ATAEV <span>VPN</span></a>
+            <nav id="mainNav">
+                <a href="index.html" onclick="closeMobileMenu()">Обзор</a>
+                <a href="index.html#routing" onclick="closeMobileMenu()">Умный маршрут</a>
+                <a href="index.html#pricing" onclick="closeMobileMenu()">Тарифы</a>
+                <a href="setup.html" class="active-link" onclick="closeMobileMenu()">Подключение</a>
+                <a href="faq.html" onclick="closeMobileMenu()">FAQ</a>
+            </nav>
+            <div class="nav-right">
+                <button class="btn-nav-trial" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Тест 3 дня</button>
+                <button class="burger-btn" id="burgerBtn" onclick="toggleMobileMenu()" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="status-pill">
+                <span class="pulse-dot"></span>
+                <span>Инструкция • Настройка занимает менее 60 секунд</span>
+            </div>
+            <h1>Подключение к сети</h1>
+            <p>Выберите вашу операционную систему, установите официальный клиент и импортируйте ключ доступа, который вы получите после оформления.</p>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="tabs-bar">
+                <button class="tab-btn active" onclick="switchTab('ios', this)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span>iPhone / iPad (iOS)</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('android', this)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <span>Android</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('pc', this)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span>Windows / macOS</span>
+                </button>
+            </div>
+            <div id="tab-ios" class="tab-panel active">
+                <div class="grid-3">
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 01</div>
+                            <h3>Получите персональный ключ</h3>
+                            <p>Оформите бесплатный тест на 3 дня или любой тариф. Система мгновенно сгенерирует вашу личную ссылку-ключ.</p>
+                        </div>
+                        <button class="btn-outline" style="margin-top: 24px;" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Получить ключ</button>
+                    </div>
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 02</div>
+                            <h3>Установите клиент v2RayTun</h3>
+                            <p>Скачайте бесплатное приложение <strong>v2RayTun</strong> или <strong>Streisand</strong> из официального магазина App Store.</p>
+                        </div>
+                        <a href="https://apple.com" target="_blank" class="btn-primary full-width" style="margin-top: 24px; text-align: center;">Открыть App Store</a>
+                    </div>
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 03</div>
+                            <h3>Импортируйте и включите</h3>
+                            <p>Скопируйте выданный ключ, откройте приложение, нажмите «+» → «Импорт из буфера обмена» и активируйте соединение.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-android" class="tab-panel">
+                <div class="grid-3">
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 01</div>
+                            <h3>Получите персональный ключ</h3>
+                            <p>Активируйте тестовый период на 3 дня или выберите подписку — ключ доступа придет автоматически.</p>
+                        </div>
+                        <button class="btn-outline" style="margin-top: 24px;" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Получить ключ</button>
+                    </div>
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 02</div>
+                            <h3>Установите клиент Hiddify</h3>
+                            <p>Загрузите официальный клиент <strong>Hiddify</strong> или <strong>v2RayNG</strong> из магазина Google Play.</p>
+                        </div>
+                        <a href="https://google.com" target="_blank" class="btn-primary full-width" style="margin-top: 24px; text-align: center;">Открыть Google Play</a>
+                    </div>
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 03</div>
+                            <h3>Запустите соединение</h3>
+                            <p>Нажмите «Новый профиль» → «Добавить из буфера обмена», выберите нужную локацию и нажмите кнопку подключения.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="tab-pc" class="tab-panel">
+                <div class="grid-3">
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 01</div>
+                            <h3>Получите персональный ключ</h3>
+                            <p>Единая подписка работает одновременно на компьютере и смартфоне без дополнительной платы.</p>
+                        </div>
+                        <button class="btn-outline" style="margin-top: 24px;" onclick="openModal('Пробный период (3 дня)', '0 ₽')">Получить ключ</button>
+                    </div>
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 02</div>
+                            <h3>Скачайте Hiddify Desktop</h3>
+                            <p>Установите десктопную версию <strong>Hiddify</strong> для Windows или macOS с поддержкой «Умного маршрута» РФ.</p>
+                        </div>
+                        <a href="https://github.com" target="_blank" class="btn-primary full-width" style="margin-top: 24px; text-align: center;">Скачать для ПК</a>
+                    </div>
+                    <div class="card step-card">
+                        <div>
+                            <div class="step-num">ШАГ 03</div>
+                            <h3>Активируйте туннель</h3>
+                            <p>Вставьте ссылку-ключ в программу, включите режим «Авто» и пользуйтесь сетью на скорости до 1 Гбит/с.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">PRO-ATAEV <span>VPN</span></div>
+                <p class="footer-desc">Приватный доступ к интернету нового поколения для iPhone, Android, Windows и macOS.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Обзор</a>
+                <a href="setup.html">Инструкция</a>
+                <a href="faq.html">Частые вопросы</a>
+            </div>
+            <div class="footer-contact">
+                <p>Поддержка в Telegram: <strong>@pro_ataev_support</strong></p>
+                <p style="margin-top: 6px;">© 2026 Pro-Ataev VPN. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title" id="modalTitle">Оформление подписки</h3>
+            <p id="selectedPlanText" class="modal-plan"></p>
+
+            <div class="pay-methods" id="payMethodsBox">
+                <button type="button" class="pay-method-btn active" onclick="selectPayMethod(this, 'СБП')">СБП</button>
+                <button type="button" class="pay-method-btn" onclick="selectPayMethod(this, 'Карта РФ')">Карта РФ</button>
+                <button type="button" class="pay-method-btn" onclick="selectPayMethod(this, 'USDT')">USDT</button>
+            </div>
+
+            <input type="text" id="contactInput" placeholder="Ваш Telegram (@username) для отправки ключа">
+            <button class="btn-primary full-width" id="submitBtn" onclick="submitOrder()">Перейти в Telegram для оплаты</button>
+        </div>
+    </div>
+
+    <script src="js/modal.js"></script>
+    <script src="js/pages.js"></script>
+</body>
+</html>
