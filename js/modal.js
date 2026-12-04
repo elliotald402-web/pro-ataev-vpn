@@ -1,4 +1,4 @@
-const ADMIN_TELEGRAM = 'pro_ataev_support';
+const ADMIN_TELEGRAM = '/pro_ataev_support';
 
 const modal = document.getElementById('orderModal');
 const modalTitle = document.getElementById('modalTitle');
