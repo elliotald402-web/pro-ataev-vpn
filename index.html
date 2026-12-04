@@ -77,18 +77,24 @@
                             </svg>
                         </button>
                         <div class="connection-status" id="connStatus">ЗАЩИЩЕНО</div>
-                        <div class="connection-ip" id="connIp">IP: 185.220.101.44 (Нидерланды)</div>
+       <div class="connection-ip" id="connIp">Автоподбор (Лучший пинг)</div>
+
                     </div>
 
-                    <div class="widget-location">
-                        <label>Активная локация</label>
-                        <select id="locationSelect" onchange="changeDemoLocation()">
-                            <option value="185.220.101.44 (Нидерланды)|24 мс|940 Мбит/с">Нидерланды • Амстердам</option>
-                            <option value="91.107.214.18 (Германия)|29 мс|910 Мбит/с">Германия • Франкфурт</option>
-                            <option value="95.216.142.89 (Финляндия)|19 мс|960 Мбит/с">Финляндия • Хельсинки</option>
-                            <option value="198.51.100.72 (США)|86 мс|780 Мбит/с">США • Нью-Йорк</option>
-                        </select>
-                    </div>
+ <div class="widget-location">
+  <label>Доступно: 7 скоростных локаций</label>
+  <select id="locationSelect" onchange="changeDemoLocation()">
+    <option value="Автоподбор (Лучший пинг)|18 мс|980 Мбит/с">⚡ Автоподбор • Оптимальный сервер</option>
+    <option value="Локация #1 (Европа)|22 мс|950 Мбит/с">🌍 Сервер #1 • Максимальная скорость</option>
+    <option value="Локация #2 (Европа)|24 мс|940 Мбит/с">🌍 Сервер #2 • Стриминг 4K HDR</option>
+    <option value="Локация #3 (Европа)|26 мс|930 Мбит/с">🌍 Сервер #3 • Обход ограничений</option>
+    <option value="Локация #4 (Европа)|28 мс|920 Мбит/с">🌍 Сервер #4 • Защищенный канал</option>
+    <option value="Локация #5 (Европа)|31 мс|910 Мбит/с">🌍 Сервер #5 • Низкий пинг</option>
+    <option value="Локация #6 (Северная Америка)|85 мс|840 Мбит/с">🌎 Сервер #6 • Нейросети и сервисы США</option>
+    <option value="Локация #7 (Азия)|92 мс|810 Мбит/с">🌏 Сервер #7 • Резервный канал</option>
+  </select>
+</div>
+
 
                     <div class="widget-stats">
                         <div class="w-stat">
